@@ -7,6 +7,16 @@ import {pimTheme} from '../../../themes';
 import {render, screen, fireEvent} from '../../../storybook/test-util';
 import userEvent from '@testing-library/user-event';
 
+test('it names its input with the given label', () => {
+  render(
+    <SelectInput openLabel="Open" value="red" onChange={jest.fn()} emptyResultLabel="Empty result" aria-label="Color">
+      <SelectInput.Option value="red">Red</SelectInput.Option>
+    </SelectInput>
+  );
+
+  expect(screen.getByRole('textbox', {name: 'Color'})).toBeInTheDocument();
+});
+
 test('it renders its children properly', () => {
   const onChange = jest.fn();
   render(

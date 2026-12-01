@@ -302,6 +302,7 @@ const MultiSelectInput = ({
   resolvePastedLabels = false,
   lockedValues = [],
   'aria-labelledby': ariaLabelledby,
+  'aria-label': ariaLabel,
   onOpenChange,
   ...rest
 }: MultiMultiSelectInputProps) => {
@@ -576,6 +577,8 @@ const MultiSelectInput = ({
           onRemove={handleRemove}
           onFocus={handleFocus}
           lockedValues={lockedValues}
+          aria-labelledby={ariaLabelledby}
+          aria-label={ariaLabel}
         />
         {!readOnly && (
           <ActionContainer>

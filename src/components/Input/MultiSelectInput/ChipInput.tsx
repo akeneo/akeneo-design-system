@@ -119,6 +119,8 @@ type ChipInputProps = {
   onPaste?: (event: ClipboardEvent<HTMLInputElement>) => void;
   onFocus?: () => void;
   lockedValues?: string[];
+  'aria-labelledby'?: string;
+  'aria-label'?: string;
 };
 
 const ChipInput = React.forwardRef<HTMLInputElement, ChipInputProps>(
@@ -137,6 +139,8 @@ const ChipInput = React.forwardRef<HTMLInputElement, ChipInputProps>(
       onPaste,
       onFocus,
       lockedValues,
+      'aria-labelledby': ariaLabelledby,
+      'aria-label': ariaLabel,
     }: ChipInputProps,
     forwardedRef: Ref<HTMLInputElement>
   ) => {
@@ -200,6 +204,8 @@ const ChipInput = React.forwardRef<HTMLInputElement, ChipInputProps>(
             onPaste={onPaste}
             onBlur={unselectLast}
             aria-invalid={invalid}
+            aria-labelledby={ariaLabelledby}
+            aria-label={ariaLabel}
             readOnly={readOnly}
             disabled={readOnly}
             onFocus={onFocus}

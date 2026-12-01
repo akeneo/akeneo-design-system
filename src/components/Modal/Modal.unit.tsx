@@ -58,6 +58,39 @@ test('it calls the onClose handler when hitting the Escape key', () => {
   expect(onClose).toBeCalledTimes(1);
 });
 
+test('it only closes the modal opened last when hitting the Escape key', () => {
+  const onOuterClose = jest.fn();
+  const onInnerClose = jest.fn();
+  const {rerender} = render(
+    <Modal closeTitle="Close" onClose={onOuterClose}>
+      Outer content
+    </Modal>
+  );
+  rerender(
+    <Modal closeTitle="Close" onClose={onOuterClose}>
+      Outer content
+      <Modal closeTitle="Close" onClose={onInnerClose}>
+        Inner content
+      </Modal>
+    </Modal>
+  );
+
+  fireEvent.keyDown(document, {key: 'Escape', code: 'Escape'});
+
+  expect(onInnerClose).toBeCalledTimes(1);
+  expect(onOuterClose).not.toBeCalled();
+
+  rerender(
+    <Modal closeTitle="Close" onClose={onOuterClose}>
+      Outer content
+    </Modal>
+  );
+  fireEvent.keyDown(document, {key: 'Escape', code: 'Escape'});
+
+  expect(onOuterClose).toBeCalledTimes(1);
+  expect(onInnerClose).toBeCalledTimes(1);
+});
+
 test('it does not forward click on parent node by default', () => {
   const handleRowClick = jest.fn();
   const handleButtonClick = jest.fn();

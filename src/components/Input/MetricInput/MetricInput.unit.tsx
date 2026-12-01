@@ -5,6 +5,24 @@ import {getColor} from '../../../theme/theme';
 import {pimTheme} from '../../../themes';
 import {fireEvent, render, screen} from '../../../storybook/test-util';
 
+test('it names its amount and unit inputs with the given labels', () => {
+  render(
+    <MetricInput
+      amount={'12'}
+      onAmountChange={jest.fn()}
+      onUnitChange={jest.fn()}
+      unitOptions={[{value: 'day', label: 'days'}]}
+      openLabel={'Open'}
+      unit={'day'}
+      amountAriaLabel={'Amount'}
+      unitAriaLabel={'Unit'}
+    />
+  );
+
+  expect(screen.getByLabelText('Amount')).toHaveValue(12);
+  expect(screen.getByRole('textbox', {name: 'Unit'})).toBeInTheDocument();
+});
+
 test('it handles Amount Change', () => {
   const handleAmountChange = jest.fn();
 

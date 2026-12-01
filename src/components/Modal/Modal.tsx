@@ -1,4 +1,4 @@
-import React, {PropsWithChildren, ReactElement, ReactNode, SyntheticEvent, useEffect, useRef} from 'react';
+import React, {PropsWithChildren, ReactElement, ReactNode, SyntheticEvent, useCallback, useEffect, useRef} from 'react';
 import {createPortal} from 'react-dom';
 import styled from 'styled-components';
 import {AkeneoThemedProps, getColor, getFontSize} from '../../theme/theme';
@@ -10,6 +10,8 @@ import {useShortcut} from '../../hooks/useShortcut';
 import {Key} from '../../shared/key';
 import {Override} from '../../shared/override';
 import {ModalContext, useInModal} from './ModalContext';
+
+const openedModalNodes: HTMLElement[] = [];
 
 const ModalContainer = styled.div`
   ${CommonStyle}
@@ -147,13 +149,22 @@ const Modal: React.FC<ModalProps> & {
   portalNode.setAttribute('id', 'modal-root');
   const containerRef = useRef(portalNode);
 
-  useShortcut(Key.Escape, onClose);
+  const closeWhenOnTop = useCallback(() => {
+    if (openedModalNodes[openedModalNodes.length - 1] === containerRef.current) {
+      onClose();
+    }
+  }, [onClose]);
+
+  useShortcut(Key.Escape, closeWhenOnTop);
 
   useEffect(() => {
-    document.body.appendChild(containerRef.current);
+    const modalNode = containerRef.current;
+    document.body.appendChild(modalNode);
+    openedModalNodes.push(modalNode);
 
     return () => {
-      document.body.removeChild(containerRef.current);
+      openedModalNodes.splice(openedModalNodes.indexOf(modalNode), 1);
+      document.body.removeChild(modalNode);
     };
   }, []);
 

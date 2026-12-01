@@ -69,6 +69,7 @@ type MetricInputProps = {
   readOnly?: boolean;
   id?: string;
   'aria-labelledby'?: string;
+  amountAriaLabel?: string;
   unitAriaLabel?: string;
 
   /**
@@ -94,6 +95,7 @@ export const MetricInput: React.FC<MetricInputProps> = ({
   readOnly = false,
   id,
   'aria-labelledby': ariaLabelledby,
+  amountAriaLabel,
   unitAriaLabel,
   highlightable = false,
 }) => {
@@ -117,6 +119,7 @@ export const MetricInput: React.FC<MetricInputProps> = ({
         max={max}
         invalid={invalid}
         data-testid="value"
+        aria-label={amountAriaLabel}
         readOnly={readOnly}
         id={id}
         highlightable={highlightable}

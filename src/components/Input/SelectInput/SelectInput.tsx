@@ -361,6 +361,7 @@ const SelectInput = ({
   onSearchChange,
   optionsFilteredExternally = false,
   'aria-labelledby': ariaLabelledby,
+  'aria-label': ariaLabel,
   selectedValueComponent,
   onOpenChange,
   title,
@@ -606,6 +607,7 @@ const SelectInput = ({
           onFocus={() => setIsSearchInputFocused(true)}
           onBlur={() => setIsSearchInputFocused(false)}
           aria-labelledby={ariaLabelledby}
+          aria-label={ariaLabel}
           onKeyDown={handleInputKeyDown}
           data-form-type={'other'}
           size={1}

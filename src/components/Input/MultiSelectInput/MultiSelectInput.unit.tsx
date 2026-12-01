@@ -6,6 +6,43 @@ import {pimTheme} from '../../../themes';
 import {render, screen, fireEvent} from '../../../storybook/test-util';
 import userEvent from '@testing-library/user-event';
 
+test('it names its input after the element it is labelled by', () => {
+  render(
+    <>
+      <span id="color-label">Color</span>
+      <MultiSelectInput
+        value={[]}
+        onChange={jest.fn()}
+        removeLabel="Remove"
+        openLabel="Open"
+        emptyResultLabel="Empty result"
+        aria-labelledby="color-label"
+      >
+        <MultiSelectInput.Option value="red">Red</MultiSelectInput.Option>
+      </MultiSelectInput>
+    </>
+  );
+
+  expect(screen.getByRole('textbox', {name: 'Color'})).toBeInTheDocument();
+});
+
+test('it names its input with the given label', () => {
+  render(
+    <MultiSelectInput
+      value={[]}
+      onChange={jest.fn()}
+      removeLabel="Remove"
+      openLabel="Open"
+      emptyResultLabel="Empty result"
+      aria-label="Color"
+    >
+      <MultiSelectInput.Option value="red">Red</MultiSelectInput.Option>
+    </MultiSelectInput>
+  );
+
+  expect(screen.getByRole('textbox', {name: 'Color'})).toBeInTheDocument();
+});
+
 test('it renders its children properly', () => {
   const onChange = jest.fn();
   render(

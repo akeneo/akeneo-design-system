@@ -1046,6 +1046,7 @@ declare type MetricInputProps = {
     readOnly?: boolean;
     id?: string;
     'aria-labelledby'?: string;
+    amountAriaLabel?: string;
     unitAriaLabel?: string;
     highlightable?: boolean;
 };
@@ -1113,7 +1114,7 @@ declare type MultiMultiSelectInputProps = Override<Override<default_2.InputHTMLA
 }>;
 
 export declare const MultiSelectInput: {
-    ({ id, placeholder, invalid, value, invalidValue, emptyResultLabel, children, onChange, removeLabel, onSubmit, openLabel, readOnly, verticalPosition, dropdownMinWidth, separators, onNextPage, onSearchChange, optionsFilteredExternally, disableAutoSelect, keepDropdownOnSelect, resolvePastedLabels, lockedValues, "aria-labelledby": ariaLabelledby, onOpenChange, ...rest }: MultiMultiSelectInputProps): default_2.JSX.Element;
+    ({ id, placeholder, invalid, value, invalidValue, emptyResultLabel, children, onChange, removeLabel, onSubmit, openLabel, readOnly, verticalPosition, dropdownMinWidth, separators, onNextPage, onSearchChange, optionsFilteredExternally, disableAutoSelect, keepDropdownOnSelect, resolvePastedLabels, lockedValues, "aria-labelledby": ariaLabelledby, "aria-label": ariaLabel, onOpenChange, ...rest }: MultiMultiSelectInputProps): default_2.JSX.Element;
     Option: {
         ({ children, enableLocaleRender, pasteAliases: _pasteAliases, ...rest }: OptionProps): default_2.JSX.Element;
         displayName: string;
@@ -1371,7 +1372,7 @@ declare type SectionTitleProps = Override<HTMLAttributes<HTMLDivElement>, {
 }>;
 
 export declare const SelectInput: {
-    ({ id, placeholder, invalid, value, emptyResultLabel, children, onChange, clearable, clearLabel, openLabel, readOnly, verticalPosition, onNextPage, onSearchChange, optionsFilteredExternally, "aria-labelledby": ariaLabelledby, selectedValueComponent, onOpenChange, title, keepDropdownOnSelect, size, ...rest }: SelectInputProps): default_2.JSX.Element;
+    ({ id, placeholder, invalid, value, emptyResultLabel, children, onChange, clearable, clearLabel, openLabel, readOnly, verticalPosition, onNextPage, onSearchChange, optionsFilteredExternally, "aria-labelledby": ariaLabelledby, "aria-label": ariaLabel, selectedValueComponent, onOpenChange, title, keepDropdownOnSelect, size, ...rest }: SelectInputProps): default_2.JSX.Element;
     Option: StyledComponent<"span", DefaultTheme, Omit<default_2.HTMLAttributes<HTMLSpanElement>, "disabled" | "value"> & {
     value: string;
     disabled?: boolean | undefined;
