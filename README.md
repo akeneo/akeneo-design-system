@@ -89,7 +89,7 @@ Once a component is created and ready to be exported, build the DSM library with
 make dsm-lib-build
 ```
 
-Then clean and run webpack to build the PIM front:
+Then clean and run rspack to build the PIM front:
 ```shell
 make javascript-dev
 ```
