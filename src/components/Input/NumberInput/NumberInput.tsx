@@ -1,4 +1,4 @@
-import React, {ChangeEvent, useCallback, useRef, useState, WheelEvent} from 'react';
+import React, {ChangeEvent, KeyboardEvent, useCallback, useRef, useState, WheelEvent} from 'react';
 import styled, {css} from 'styled-components';
 import {InputProps} from '../common/InputProps';
 import {ArrowDownIcon} from '../../../icons/ArrowDownIcon';
@@ -95,6 +95,7 @@ const IncrementIconContainer = styled.div`
   height: 100%;
   justify-content: center;
   cursor: pointer;
+  user-select: none;
   color: ${getColor('grey', 100)};
 `;
 
@@ -138,6 +139,11 @@ type NumberInputProps = Override<
     step?: number | 'any';
 
     /**
+     * Value that applies when the input is empty: the up and down arrows step from it instead of from `min`.
+     */
+    emptyValue?: number;
+
+    /**
      * Defines if the input is valid on not.
      */
     invalid?: boolean;
@@ -171,6 +177,7 @@ const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
       readOnly,
       step,
       value,
+      emptyValue,
       onSubmit,
       withIncrementIcons = true,
       highlightable = false,
@@ -199,32 +206,48 @@ const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
     };
     useShortcut(Key.Enter, handleEnter, forwardedRef);
 
-    const handleIncrement = useCallback(() => {
-      if (
-        forwardedRef &&
-        'function' !== typeof forwardedRef &&
-        forwardedRef.current &&
-        !readOnly &&
-        onChange &&
-        'any' !== step
-      ) {
-        forwardedRef.current.stepUp(step);
-        onChange(forwardedRef.current.value);
+    const stepInput = useCallback(
+      (direction: 'up' | 'down'): boolean => {
+        if (
+          !forwardedRef ||
+          'function' === typeof forwardedRef ||
+          !forwardedRef.current ||
+          readOnly ||
+          !onChange ||
+          'any' === step
+        ) {
+          return false;
+        }
+
+        const input = forwardedRef.current;
+        if ('' === input.value && undefined !== emptyValue) {
+          input.value = `${emptyValue}`;
+        }
+        if ('up' === direction) {
+          input.stepUp(step);
+        } else {
+          input.stepDown(step);
+        }
+        onChange(input.value);
+
+        return true;
+      },
+      [forwardedRef, step, readOnly, onChange, emptyValue]
+    );
+    const handleIncrement = () => stepInput('up');
+    const handleDecrement = () => stepInput('down');
+
+    const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+      if (undefined !== emptyValue && '' === event.currentTarget.value) {
+        if ('ArrowUp' === event.key && handleIncrement()) {
+          event.preventDefault();
+        }
+        if ('ArrowDown' === event.key && handleDecrement()) {
+          event.preventDefault();
+        }
       }
-    }, [forwardedRef, step, readOnly, value, onChange]);
-    const handleDecrement = useCallback(() => {
-      if (
-        forwardedRef &&
-        'function' !== typeof forwardedRef &&
-        forwardedRef.current &&
-        !readOnly &&
-        onChange &&
-        'any' !== step
-      ) {
-        forwardedRef.current.stepDown(step);
-        onChange(forwardedRef.current.value);
-      }
-    }, [forwardedRef, step, readOnly, value, onChange]);
+      rest.onKeyDown?.(event);
+    };
 
     // `hasBadInput` is only cleared inside `handleChange`, so if the parent resets `value`
     // externally (e.g. discarding changes) without the user retyping, it could otherwise stay
@@ -247,6 +270,7 @@ const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
           title={value}
           step={step}
           {...rest}
+          onKeyDown={handleKeyDown}
           onWheel={handleWheel}
         />
         {highlightable && (

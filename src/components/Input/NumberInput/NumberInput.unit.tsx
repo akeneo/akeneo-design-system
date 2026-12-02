@@ -41,6 +41,49 @@ test('it renders and handle changes on up/down buttons', () => {
   expect(handleChange).toHaveBeenCalledWith('12');
 });
 
+test('it steps from the empty value when the input is empty', () => {
+  const handleChange = jest.fn();
+
+  render(<NumberInput value="" emptyValue={100} min={1} max={255} onChange={handleChange} />);
+
+  fireEvent.click(screen.getByTestId('decrement-number-input'));
+  expect(handleChange).toHaveBeenLastCalledWith('99');
+});
+
+test('it steps from the empty value with the keyboard arrows when the input is empty', () => {
+  const handleChange = jest.fn();
+
+  render(<NumberInput value="" emptyValue={100} min={1} max={255} onChange={handleChange} />);
+
+  fireEvent.keyDown(screen.getByRole('spinbutton'), {key: 'ArrowDown'});
+  expect(handleChange).toHaveBeenLastCalledWith('99');
+});
+
+test('it steps up from the empty value with the keyboard arrow up when the input is empty', () => {
+  const handleChange = jest.fn();
+
+  render(<NumberInput value="" emptyValue={100} min={1} max={255} onChange={handleChange} />);
+
+  fireEvent.keyDown(screen.getByRole('spinbutton'), {key: 'ArrowUp'});
+  expect(handleChange).toHaveBeenLastCalledWith('101');
+});
+
+test('it steps from the current value when the input is not empty', () => {
+  const handleChange = jest.fn();
+
+  render(<NumberInput value="12" emptyValue={100} min={1} max={255} onChange={handleChange} />);
+
+  fireEvent.click(screen.getByTestId('increment-number-input'));
+  expect(handleChange).toHaveBeenLastCalledWith('13');
+});
+
+test('it leaves the keyboard arrows to the browser when it cannot step from the empty value', () => {
+  render(<NumberInput value="" emptyValue={100} step="any" onChange={jest.fn()} />);
+
+  const isDefaultActionKept = fireEvent.keyDown(screen.getByRole('spinbutton'), {key: 'ArrowDown'});
+  expect(isDefaultActionKept).toBe(true);
+});
+
 test('it does not display increment/decrement icons when using `any` as step', () => {
   const handleChange = jest.fn();
 

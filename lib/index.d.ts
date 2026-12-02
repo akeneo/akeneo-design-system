@@ -1144,6 +1144,7 @@ export declare type NumberInputProps = Override<Override<Omit<default_2.InputHTM
     min?: number;
     max?: number;
     step?: number | 'any';
+    emptyValue?: number;
     invalid?: boolean;
     onSubmit?: () => void;
     withIncrementIcons?: boolean;
