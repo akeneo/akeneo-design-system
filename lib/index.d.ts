@@ -486,6 +486,8 @@ export declare const connectorTheme: Theme;
 
 export declare const CopyIcon: ({ title, size, color, ...props }: IconProps) => default_2.JSX.Element;
 
+export declare const CreateNewProductModelIllustration: ({ title, size, ...props }: IllustrationProps) => default_2.JSX.Element;
+
 export declare const CreditsIcon: ({ title, size, color, ...props }: IconProps) => default_2.JSX.Element;
 
 export declare const CurrenciesIllustration: ({ title, size, ...props }: IllustrationProps) => default_2.JSX.Element;
@@ -732,6 +734,8 @@ export declare const GraphIllustration: ({ title, size, ...props }: Illustration
 export declare const GroupsIcon: ({ title, size, color, ...props }: IconProps) => default_2.JSX.Element;
 
 export declare const GroupsIllustration: ({ title, size, ...props }: IllustrationProps) => default_2.JSX.Element;
+
+export declare const GroupUnderExistingProductModelIllustration: ({ title, size, ...props }: IllustrationProps) => default_2.JSX.Element;
 
 export declare const Helper: default_2.ForwardRefExoticComponent<HelperProps & default_2.RefAttributes<HTMLDivElement>>;
 
