@@ -1312,6 +1312,17 @@ export declare const ProposalsIllustration: ({ title, size, ...props }: Illustra
 
 export declare const PublishIcon: ({ title, size, color, ...props }: IconProps) => default_2.JSX.Element;
 
+export declare const Radio: default_2.ForwardRefExoticComponent<Omit<default_2.HTMLAttributes<HTMLDivElement>, "children" | "onChange" | "checked" | "readOnly"> & {
+    checked: boolean;
+    readOnly?: boolean | undefined;
+    onChange?: ((event: SyntheticEvent) => void) | undefined;
+    children?: ReactNode;
+} & default_2.RefAttributes<HTMLDivElement>> & {
+    Group: default_2.ForwardRefExoticComponent<RadioGroupProps & default_2.RefAttributes<HTMLDivElement>>;
+};
+
+declare type RadioGroupProps = HTMLAttributes<HTMLDivElement>;
+
 declare type Ref<T> = ((instance: T | null) => void) | MutableRefObject<T | null> | null;
 
 export declare const RefreshIcon: ({ title, size, color, ...props }: IconProps) => default_2.JSX.Element;

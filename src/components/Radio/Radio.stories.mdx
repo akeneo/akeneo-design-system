@@ -1,0 +1,115 @@
+import {useState} from 'react';
+import {Meta, Story, ArgsTable, Canvas} from '@storybook/addon-docs';
+import {Radio} from './Radio.tsx';
+
+<Meta
+  title="Components/Radio"
+  component={Radio}
+  argTypes={{
+    readOnly: {control: {type: 'boolean'}},
+    checked: {control: {type: 'boolean'}},
+    onChange: {action: 'Radio component onChange'},
+  }}
+  args={{
+    checked: true,
+    children: 'Radio',
+  }}
+/>
+
+# Radio
+
+## Usage
+
+Radios are used when users must choose exactly one option from a short list of mutually exclusive options.
+Unlike checkboxes, selecting a radio always deselects the other radios of its group.
+
+### Radio states
+
+A radio is either selected or unselected. Once selected, a radio cannot be unselected by clicking on it again: the only way to unselect it is to select another radio of the group.
+
+Users must be able to select the radio by clicking directly on the button or by clicking on its label.
+
+### Content
+
+#### Labels
+
+Always use clear and concise labels for the radios. The labels appears on the right of the radios.
+
+#### Group
+
+Wrap related radios in a `Radio.Group`, so assistive technologies announce them as a single choice. Always provide a short `aria-label` to the group.
+
+Inside a group, the arrow keys move the selection from one radio to the next one.
+
+## Playground
+
+Use this playground to test the radio component
+
+<Canvas>
+  <Story name="Standard">
+    {args => {
+      const [checked, setChecked] = useState(args.checked);
+      return <Radio {...args} checked={checked} onChange={() => setChecked(true)} />;
+    }}
+  </Story>
+</Canvas>
+
+<ArgsTable story="Standard" />
+
+## Variation on state
+
+<Canvas>
+  <Story name="State">
+    {args => {
+      return (
+        <Radio.Group aria-label="State">
+          <Radio {...args} checked={true}>
+            Radio selected
+          </Radio>
+          <Radio {...args} checked={false}>
+            Radio unselected
+          </Radio>
+        </Radio.Group>
+      );
+    }}
+  </Story>
+</Canvas>
+
+## Variation on disabled
+
+<Canvas>
+  <Story name="Disabled">
+    {args => {
+      return (
+        <Radio.Group aria-label="Disabled">
+          <Radio {...args} readOnly={true} checked={true}>
+            Selected disabled
+          </Radio>
+          <Radio {...args} readOnly={true} checked={false}>
+            Unselected disabled
+          </Radio>
+        </Radio.Group>
+      );
+    }}
+  </Story>
+</Canvas>
+
+## Radio group
+
+<Canvas>
+  <Story name="Group">
+    {args => {
+      const [value, setValue] = useState('all');
+      return (
+        <Radio.Group aria-label="Permission scope">
+          <Radio checked={'all' === value} onChange={() => setValue('all')}>
+            All groups
+          </Radio>
+          <Radio checked={'specific' === value} onChange={() => setValue('specific')}>
+            Specific groups
+          </Radio>
+        </Radio.Group>
+      );
+    }}
+  </Story>
+</Canvas>
