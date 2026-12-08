@@ -32,8 +32,18 @@ const variantColors: Record<Variant, string> = {
   error: 'red100',
 };
 
+const ACTION_CONTAINER_MARGIN = 8;
+const ACTION_WIDTH = 24;
+const GAP_BEFORE_ACTIONS = 3;
+
+const paddingRight = ({$readOnly, $actionCount = 0}: {$readOnly?: boolean; $actionCount?: number}) => {
+  if ($actionCount > 0) return `${ACTION_CONTAINER_MARGIN + $actionCount * ACTION_WIDTH + GAP_BEFORE_ACTIONS}px`;
+
+  return $readOnly ? '35px' : '15px';
+};
+
 const Input = styled.input<
-  {$readOnly?: boolean; $invalid?: boolean; $hasActions?: boolean; $isValueHidden?: boolean} & AkeneoThemedProps
+  {$readOnly?: boolean; $invalid?: boolean; $actionCount?: number; $isValueHidden?: boolean} & AkeneoThemedProps
 >`
   width: 100%;
   height: 40px;
@@ -45,7 +55,7 @@ const Input = styled.input<
     $isValueHidden ? 'transparent' : $readOnly ? getColor('grey', 100) : getColor('grey', 140)};
   font-size: ${getFontSize('default')};
   line-height: 40px;
-  padding: 0 ${({$readOnly, $hasActions}) => ($readOnly || $hasActions ? '35px' : '15px')} 0 15px;
+  padding: 0 ${paddingRight} 0 15px;
   outline-style: none;
   cursor: ${({$readOnly}) => ($readOnly ? 'not-allowed' : 'auto')};
   ${({$readOnly}) =>
@@ -108,7 +118,7 @@ const ActionContainer = styled.div`
   position: absolute;
   right: 0;
   top: 0;
-  margin: 8px;
+  margin: ${ACTION_CONTAINER_MARGIN}px;
   color: ${getColor('grey', 100)};
 `;
 
@@ -223,7 +233,7 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
           title={rest.value}
           $readOnly={readOnly}
           $isValueHidden={rest.isValueHidden}
-          $hasActions={(actions?.length ?? 0) > 0}
+          $actionCount={actions?.length}
           {...rest}
         />
         {highlightable && !rest.isValueHidden && (
@@ -231,7 +241,7 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
             aria-hidden={true}
             className={rest.className}
             $readOnly={readOnly}
-            $hasActions={(actions?.length ?? 0) > 0}
+            $actionCount={actions?.length}
           >
             {rest.value}
           </ValueMirror>

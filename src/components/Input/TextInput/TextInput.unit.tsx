@@ -3,7 +3,7 @@ import {TextInput} from './TextInput';
 import {fireEvent, render, screen} from '../../../storybook/test-util';
 import userEvent from '@testing-library/user-event';
 import {IconButton} from '../../IconButton/IconButton';
-import {CopyIcon} from '../../../icons';
+import {CloseIcon, CopyIcon} from '../../../icons';
 
 test('it renders and handle changes', () => {
   const handleChange = jest.fn();
@@ -107,6 +107,17 @@ test('it shows children icons', () => {
   );
 
   expect(screen.getByTitle(/Copy/i)).toBeInTheDocument();
+});
+
+test('it keeps the text clear of every action', () => {
+  render(
+    <TextInput value="some" onChange={jest.fn()} data-testid="my_value">
+      <IconButton icon={<CloseIcon />} title="Clear" />
+      <IconButton icon={<CopyIcon />} title="Copy" />
+    </TextInput>
+  );
+
+  expect(screen.getByTestId('my_value')).toHaveStyle('padding-right: 59px');
 });
 
 test('it mirrors the value into hidden-from-assistive-tech light-DOM text when highlightable', () => {
