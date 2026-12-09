@@ -224,9 +224,9 @@ const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
           input.value = `${emptyValue}`;
         }
         if ('up' === direction) {
-          input.stepUp(step);
+          input.stepUp();
         } else {
-          input.stepDown(step);
+          input.stepDown();
         }
         onChange(input.value);
 

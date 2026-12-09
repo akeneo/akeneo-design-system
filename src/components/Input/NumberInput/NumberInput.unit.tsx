@@ -77,6 +77,18 @@ test('it steps from the current value when the input is not empty', () => {
   expect(handleChange).toHaveBeenLastCalledWith('13');
 });
 
+test('it steps up and down by the given step', () => {
+  const handleChange = jest.fn();
+
+  render(<NumberInput value="12" step={0.01} onChange={handleChange} />);
+
+  fireEvent.click(screen.getByTestId('increment-number-input'));
+  expect(handleChange).toHaveBeenLastCalledWith('12.01');
+
+  fireEvent.click(screen.getByTestId('decrement-number-input'));
+  expect(handleChange).toHaveBeenLastCalledWith('12');
+});
+
 test('it leaves the keyboard arrows to the browser when it cannot step from the empty value', () => {
   render(<NumberInput value="" emptyValue={100} step="any" onChange={jest.fn()} />);
 
