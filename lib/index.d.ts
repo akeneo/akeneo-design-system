@@ -1267,6 +1267,8 @@ export declare const ProductModelIcon: ({ title, size, color, ...props }: IconPr
 
 export declare const ProductModelIllustration: ({ title, size, ...props }: IllustrationProps) => default_2.JSX.Element;
 
+export declare const ProductModelSuggestSparkleIllustration: ({ title, size, ...props }: IllustrationProps) => default_2.JSX.Element;
+
 export declare const ProductPublishedIllustration: ({ title, size, ...props }: IllustrationProps) => default_2.JSX.Element;
 
 export declare const ProductsIllustration: ({ title, size, ...props }: IllustrationProps) => default_2.JSX.Element;

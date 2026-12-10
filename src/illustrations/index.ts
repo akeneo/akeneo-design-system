@@ -45,6 +45,7 @@ export * from './NewsIllustration';
 export * from './NoResultsIllustration';
 export * from './ProductCategoryIllustration';
 export * from './ProductModelIllustration';
+export * from './ProductModelSuggestSparkleIllustration';
 export * from './ProductPublishedIllustration';
 export * from './ProductsIllustration';
 export * from './ProjectIllustration';
