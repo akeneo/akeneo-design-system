@@ -1203,6 +1203,8 @@ export declare const PanelCloseIcon: ({ title, size, color, ...props }: IconProp
 
 export declare const PanelOpenIcon: ({ title, size, color, ...props }: IconProps) => default_2.JSX.Element;
 
+export declare const PencilLineIcon: ({ title, size, color, ...props }: IconProps) => default_2.JSX.Element;
+
 export declare const Pill: default_2.ForwardRefExoticComponent<{
     level?: PillLevel | undefined;
 } & default_2.HTMLAttributes<HTMLDivElement> & default_2.RefAttributes<HTMLDivElement>>;

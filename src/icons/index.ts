@@ -109,6 +109,7 @@ export * from './MouseClickIcon';
 export * from './NotificationIcon';
 export * from './PanelCloseIcon';
 export * from './PanelOpenIcon';
+export * from './PencilLineIcon';
 export * from './PinIcon';
 export * from './PinPlainIcon';
 export * from './PlayIcon';
