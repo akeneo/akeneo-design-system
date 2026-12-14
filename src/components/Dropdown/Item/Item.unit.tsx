@@ -107,3 +107,15 @@ it('It does not allow click or selection if the Item is disabled', () => {
   expect(handler).not.toHaveBeenCalled();
   expect(checkbox).toHaveAttribute('readonly');
 });
+
+test('It sets the title of an item once', () => {
+  render(<Item title="Not compatible with the selected models">Change the family variant</Item>);
+
+  expect(screen.getAllByTitle('Not compatible with the selected models')).toHaveLength(1);
+});
+
+test('It titles the label of an item without title with its text', () => {
+  render(<Item>Change the family variant</Item>);
+
+  expect(screen.getByTitle('Change the family variant')).toBeInTheDocument();
+});

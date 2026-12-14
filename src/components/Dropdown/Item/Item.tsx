@@ -161,7 +161,7 @@ const Item = React.forwardRef<HTMLDivElement, ItemProps>(
       if (typeof child === 'string') {
         return (
           <>
-            <ItemLabel title={title ?? child}>{child}</ItemLabel>
+            <ItemLabel title={title ? undefined : child}>{child}</ItemLabel>
             {disabled && <LockIcon size={18} />}
           </>
         );

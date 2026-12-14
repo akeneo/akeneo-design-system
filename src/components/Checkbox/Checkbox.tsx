@@ -175,7 +175,7 @@ const Checkbox = React.forwardRef<HTMLDivElement, CheckboxProps>(
           title={title}
           role="checkbox"
           ref={ref}
-          aria-checked={isChecked}
+          aria-checked={isMixed ? 'mixed' : isChecked}
           tabIndex={undefined !== tabIndex ? tabIndex : readOnly ? -1 : 0}
           onClick={handleChange}
           aria-label={ariaLabel}

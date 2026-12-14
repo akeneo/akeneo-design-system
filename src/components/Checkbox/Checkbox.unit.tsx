@@ -1,5 +1,5 @@
 import React from 'react';
-import {fireEvent, render} from '../../storybook/test-util';
+import {fireEvent, render, screen} from '../../storybook/test-util';
 import {Checkbox} from './Checkbox';
 
 it('it calls onChange handler when user clicks on checkbox', () => {
@@ -43,6 +43,12 @@ it('it calls onChange handler when user clicks on undetermined checkbox', () => 
 
   expect(onChange).toBeCalledWith(true, expect.anything());
   expect(onChange).toBeCalledTimes(1);
+});
+
+it('it tells assistive technologies that an undetermined checkbox is mixed', () => {
+  render(<Checkbox checked="mixed">Checkbox</Checkbox>);
+
+  expect(screen.getByRole('checkbox')).toHaveAttribute('aria-checked', 'mixed');
 });
 
 it('it does not call onChange handler when read-only', () => {
