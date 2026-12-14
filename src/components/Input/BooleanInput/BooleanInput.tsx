@@ -15,7 +15,8 @@ const ButtonsGroup = styled.span<{$fit: 'fix' | 'contain'}>`
   ${({$fit}) =>
     $fit === 'contain' &&
     css`
-      display: inline-table;
+      display: inline-grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       max-width: 600px;
     `}
 `;
@@ -34,8 +35,6 @@ const BooleanButton = styled.button<
   ${({$fit, $size}) =>
     $fit === 'contain'
       ? css`
-          display: table-cell;
-          width: 50%;
           padding: 0 12px;
         `
       : css`
@@ -47,11 +46,7 @@ const BooleanButton = styled.button<
   vertical-align: middle;
   white-space: nowrap;
   overflow: hidden;
-  ${({$fit}) =>
-    $fit === 'fix' &&
-    css`
-      text-overflow: ellipsis;
-    `}
+  text-overflow: ellipsis;
   background: ${getColor('white')};
 
   ${({$readOnly, $invalid}) =>

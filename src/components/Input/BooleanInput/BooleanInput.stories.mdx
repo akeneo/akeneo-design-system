@@ -49,7 +49,7 @@ import {useArgs, updateArgs} from '@storybook/client-api';
       control: {type: 'select'}, options: ['normal', 'small'],
     },
     fit: {
-      description: 'Controls button width sizing. "fix" uses fixed widths (60px/40px); "contain" auto-sizes both buttons equally to the wider label, capped at 600px total.',
+      description: 'Controls button width sizing. "fix" uses fixed widths (60px/48px); "contain" gives both buttons the width of the wider label, capped at 600px total, beyond which the labels are cut with an ellipsis.',
       table: {
         defaultValue: {summary: 'fix'},
       },
@@ -188,6 +188,7 @@ The input can in some cases have a 3rd state, EMPTY. In this case, a clear butto
           <BooleanInput {...args} value={true} fit={'fix'} yesLabel={'Yes'} noLabel={'No'} />
           <BooleanInput {...args} value={true} fit={'contain'} yesLabel={'Enabled'} noLabel={'Disabled'} />
           <BooleanInput {...args} value={false} fit={'contain'} yesLabel={'Enabled'} noLabel={'Disabled'} />
+          <BooleanInput {...args} value={false} fit={'contain'} yesLabel={'Specific items'} noLabel={'All'} />
           <BooleanInput {...args} value={null} fit={'contain'} yesLabel={'A very long enabled label'} noLabel={'A very long disabled label'} />
           <BooleanInput {...args} size={'small'} value={null} fit={'contain'} yesLabel={'A very long enabled label'} noLabel={'A very long disabled label'} />
         </>
