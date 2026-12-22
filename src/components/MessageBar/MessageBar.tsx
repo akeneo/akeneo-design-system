@@ -1,4 +1,4 @@
-import React, {ReactNode, ReactElement, useEffect, useState, useCallback, useRef} from 'react';
+import React, {ReactNode, ReactElement, useEffect, useState, useCallback} from 'react';
 import styled, {keyframes} from 'styled-components';
 import {AkeneoThemedProps, getColor, getFontSize} from '../../theme/theme';
 import {CheckIcon} from '../../icons/CheckIcon';
@@ -6,7 +6,6 @@ import {CloseIcon} from '../../icons/CloseIcon';
 import {DangerIcon} from '../../icons/DangerIcon';
 import {IconProps} from '../../icons/IconProps';
 import {InfoIcon} from '../../icons/InfoIcon';
-import {useAutoFocus} from '../../hooks/useAutoFocus';
 
 type MessageBarLevel = 'info' | 'success' | 'warning' | 'error';
 
@@ -125,6 +124,7 @@ const MessageBarDisplayAnimation = keyframes`
 `;
 
 const ANIMATION_DURATION = 1000;
+const TEXT_DELAY = 100;
 const AnimateContainer = styled.div<{$unmounting: boolean}>`
   animation: ${({$unmounting}) => ($unmounting ? MessageBarHideAnimation : MessageBarDisplayAnimation)}
     ${ANIMATION_DURATION}ms forwards;
@@ -137,6 +137,13 @@ const AnimateMessageBar = ({children}: {children: ReactElement<MessageBarProps>}
   }
 
   const [unmounting, setUnmounting] = useState<boolean>(false);
+  const [isTextVisible, setIsTextVisible] = useState<boolean>(false);
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => setIsTextVisible(true), TEXT_DELAY);
+
+    return () => clearTimeout(timeoutId);
+  }, []);
 
   const onClose = () => {
     // We need to detach the unmounting to avoid rendering the component in another render
@@ -146,7 +153,13 @@ const AnimateMessageBar = ({children}: {children: ReactElement<MessageBarProps>}
     }, ANIMATION_DURATION);
   };
 
-  return <AnimateContainer $unmounting={unmounting}>{React.cloneElement(children, {onClose})}</AnimateContainer>;
+  const {title, children: content} = children.props;
+
+  return (
+    <AnimateContainer $unmounting={unmounting}>
+      {React.cloneElement(children, {onClose, title: isTextVisible ? title : ''}, isTextVisible ? content : null)}
+    </AnimateContainer>
+  );
 };
 
 const Container = styled.div<{$level: MessageBarLevel} & AkeneoThemedProps>`
@@ -287,16 +300,11 @@ const MessageBar = ({level = 'info', title, icon, dismissTitle, onClose, childre
     setRemaining(remaining => remaining - 1);
   }, []);
 
-  const ref = useRef(null);
-  useAutoFocus(ref);
-
   const countDownFinished = -1 === remaining;
   const remainingDisplay = countDownFinished ? '' : Math.min(remaining + 1, duration);
 
   return (
     <Container
-      ref={ref}
-      tabIndex={-1}
       role={'error' === level ? 'alert' : 'status'}
       $level={level}
       onMouseOver={onMouseOver}

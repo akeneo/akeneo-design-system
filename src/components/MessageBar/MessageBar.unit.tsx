@@ -129,6 +129,30 @@ test('It can animate a MessageBar', () => {
   expect(onClose).toHaveBeenCalled();
 });
 
+test.each([
+  ['status', 'success'],
+  ['alert', 'error'],
+] as const)('it adds the text to an empty %s region so that screen readers announce it', (role, level) => {
+  render(
+    <AnimateMessageBar>
+      <MessageBar level={level} title="Title" onClose={jest.fn()} dismissTitle="Dismiss notification">
+        Content
+      </MessageBar>
+    </AnimateMessageBar>
+  );
+  const region = screen.getByRole(role);
+  expect(region).not.toHaveTextContent('Title');
+  expect(region).not.toHaveTextContent('Content');
+
+  act(() => {
+    jest.advanceTimersByTime(100);
+  });
+
+  expect(screen.getByRole(role)).toBe(region);
+  expect(region).toHaveTextContent('Title');
+  expect(region).toHaveTextContent('Content');
+});
+
 test('it allows long unbroken text to wrap instead of overflowing', () => {
   render(<MessageBar level="error" title={'a'.repeat(300)} onClose={jest.fn()} dismissTitle="Dismiss notification" />);
 
@@ -146,4 +170,19 @@ test('It cannot animate something else than a MessageBar', () => {
       </AnimateMessageBar>
     );
   }).toThrow('Only MessageBar element can be passed to AnimateMessageBar');
+});
+
+test('it does not take the focus when it appears', () => {
+  render(
+    <>
+      <input autoFocus />
+      <MessageBar title="Saved" onClose={jest.fn()} dismissTitle="Dismiss notification" />
+    </>
+  );
+
+  act(() => {
+    jest.advanceTimersByTime(100);
+  });
+
+  expect(screen.getByRole('textbox')).toHaveFocus();
 });
